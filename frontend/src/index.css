@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color tokens (light mode defaults) ---- */
+  --color-ink: #0B1220;
+  --color-surface-dark: #101B2E;
+  --color-surface-dark-hover: #16233A;
+  --color-canvas: #F5F6F8;
+  --color-card: #FFFFFF;
+  --color-border: #E4E7EC;
+  --color-border-soft: #EDEFF3;
+
+  --color-brand-50: #EFFAF8;
+  --color-brand-100: #D3F1EC;
+  --color-brand-200: #A6E3D9;
+  --color-brand-400: #2CA79A;
+  --color-brand-500: #0D9488;
+  --color-brand-600: #0B7C72;
+  --color-brand-700: #096459;
+
+  --color-amber-50: #FFF8EB;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+
+  --color-rose-50: #FEF1F1;
+  --color-rose-500: #E33E4C;
+  --color-rose-600: #DC2626;
+
+  --color-emerald-50: #EEFBF4;
+  --color-emerald-500: #16A34A;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #5B6472;
+  --color-text-muted: #8A93A3;
+
+  /* ---- Typography ---- */
+  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ---- Radius ---- */
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  /* ---- Isometric crate shading (top/left/right faces per tone) ---- */
+  --iso-brand-top: #5FCBBE;
+  --iso-brand-left: #0D9488;
+  --iso-brand-right: #096459;
+  --iso-amber-top: #FDCB6B;
+  --iso-amber-left: #F59E0B;
+  --iso-amber-right: #B45C08;
+  --iso-ink-top: #3A4A66;
+  --iso-ink-left: #1B2A45;
+  --iso-ink-right: #0B1220;
+  --iso-rose-top: #F17B84;
+  --iso-rose-left: #E33E4C;
+  --iso-rose-right: #A8222E;
+  --iso-emerald-top: #6BD79A;
+  --iso-emerald-left: #16A34A;
+  --iso-emerald-right: #0E7A38;
+
+  /* ---- Elevation (layered "shelf" shadows) ---- */
+  --shadow-shelf-sm: 0 1px 2px rgba(16, 27, 46, 0.05), 0 6px 14px -8px rgba(16, 27, 46, 0.14);
+  --shadow-shelf-md: 0 2px 4px rgba(16, 27, 46, 0.06), 0 14px 28px -10px rgba(16, 27, 46, 0.18);
+  --shadow-shelf-lg: 0 4px 10px rgba(16, 27, 46, 0.08), 0 24px 48px -14px rgba(16, 27, 46, 0.24);
+}
+
+/* ---- Dark mode ----
+   The whole app reads its colors from these CSS custom properties, so
+   flipping their values on the .dark class re-themes every page at once. */
+.dark {
+  --color-ink: #E7ECF5;
+  --color-surface-dark: #060B15;
+  --color-surface-dark-hover: #0D1524;
+  --color-canvas: #0A0F1A;
+  --color-card: #111A2B;
+  --color-border: #22304A;
+  --color-border-soft: #1A2739;
+
+  --color-brand-50: #0F2A26;
+  --color-brand-100: #123832;
+  --color-brand-200: #16473F;
+  --color-brand-400: #2CA79A;
+  --color-brand-500: #14B8A6;
+  --color-brand-600: #2DD4BF;
+  --color-brand-700: #5EEAD4;
+
+  --color-amber-50: #2B2110;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #FBBF24;
+
+  --color-rose-50: #2C1518;
+  --color-rose-500: #F87171;
+  --color-rose-600: #FB7185;
+
+  --color-emerald-50: #12281C;
+  --color-emerald-500: #34D399;
+
+  --color-text-primary: #EEF2F8;
+  --color-text-secondary: #97A2B7;
+  --color-text-muted: #66708A;
+
+  --shadow-shelf-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  --shadow-shelf-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 28px -10px rgba(0, 0, 0, 0.55);
+  --shadow-shelf-lg: 0 4px 10px rgba(0, 0, 0, 0.4), 0 24px 48px -14px rgba(0, 0, 0, 0.65);
+}
+
+html, body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stock pulse bar - signature element used across product rows/cards */
+.stock-pulse {
+  position: relative;
+  width: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-border);
+}
+.stock-pulse-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+  transition: height 0.4s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD2DC; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #A8B1BE; }
+.dark ::-webkit-scrollbar-thumb { background: #2A3A56; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #384B6C; }
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- Shelf card: gives surfaces gentle depth via shadow only (flat, no emboss) ---- */
+.shelf-card {
+  box-shadow: var(--shadow-shelf-sm);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.shelf-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-shelf-md);
+}
+
+/* ---- Flat icon badge (previously an embossed "3D" badge — now a clean flat tile) ---- */
+.badge-3d {
+  position: relative;
+}
+
+/* ---- Ambient float for isometric illustrations (kept for any remaining use) ---- */
+@keyframes iso-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.iso-float {
+  animation: iso-float 5s ease-in-out infinite;
+}
+.iso-float-delayed {
+  animation: iso-float 5s ease-in-out infinite;
+  animation-delay: 1.4s;
+}
+.iso-float-slow {
+  animation: iso-float 7s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* ---- Snowfall (login page) ---- */
+.snowfall-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snowflake {
+  position: absolute;
+  top: -10%;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0.85;
+  animation-name: snow-fall, snow-drift;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+@keyframes snow-fall {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+@keyframes snow-drift {
+  0% { margin-left: 0px; }
+  100% { margin-left: 40px; }
+}
+
+/* ---- Unique per-letter brand wordmark ---- */
+.brand-letters {
+  display: inline-flex;
+  font-family: var(--font-display);
+}
+.brand-letters span {
+  display: inline-block;
+}
+
